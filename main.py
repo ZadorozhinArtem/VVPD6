@@ -32,7 +32,21 @@ def func_16(arr):
 
 
 def func_21(arr):
-    print("Функция 21 пока не реализована")
+    cols = len(arr[0])
+    sums = []
+
+    # Считаем сумму каждого столбца
+    for j in range(cols):
+        col_sum = sum(arr[i][j] for i in range(len(arr)))
+        sums.append(col_sum)
+
+    max_sum = max(sums)
+    # Находим индексы столбцов с максимальной суммой (прибавляем 1 для красоты)
+    best_cols = [j + 1 for j, s in enumerate(sums) if s == max_sum]
+
+    print("Суммы всех столбцов:", sums)
+    print(f"Максимальная сумма: {max_sum}")
+    print(f"Столбец(ы) с максимальной суммой (нумерация с 1): {best_cols}")
 
 
 def func_23(arr):

@@ -59,7 +59,18 @@ def func_23(arr):
 
 
 def func_29(arr):
-    print("Функция 29 пока не реализована")
+    # Считаем сумму элементов первой строки (индекс 0)
+    first_row_sum = sum(arr[0])
+    print(f"Сумма элементов первой строки: {first_row_sum}")
+
+    # Проходим по всем элементам и заменяем те, что меньше суммы
+    for i in range(len(arr)):
+        for j in range(len(arr[0])):
+            if arr[i][j] < first_row_sum:
+                arr[i][j] = first_row_sum
+
+    print("Массив после замены:")
+    print_array(arr)
 
 
 # -------------------------------------------------------------

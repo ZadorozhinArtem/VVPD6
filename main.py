@@ -20,7 +20,15 @@ def func_6(arr):
 
 
 def func_16(arr):
-    print("Функция 16 пока не реализована")
+    result = []
+    for i, row in enumerate(arr):
+        if 10 in row:
+            result.append(i + 1)
+
+    if result:
+        print(f"Номера строк с элементом 10: {result}")
+    else:
+        print("Строк с элементом 10 нет.")
 
 
 def func_21(arr):

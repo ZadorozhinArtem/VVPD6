@@ -6,7 +6,7 @@ def print_array(arr):
         print(row)
 
 
-# --- ЗАГЛУШКИ ФУНКЦИЙ (будем заполнять их в отдельных ветках) ---
+
 def func_6(arr):
     print("Суммы строк:")
     for i, row in enumerate(arr):

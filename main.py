@@ -1,0 +1,103 @@
+import random
+
+
+def print_array(arr):
+    for row in arr:
+        print(row)
+
+
+# --- ЗАГЛУШКИ ФУНКЦИЙ (будем заполнять их в отдельных ветках) ---
+def func_6(arr):
+    print("Функция 6 пока не реализована")
+
+
+def func_16(arr):
+    print("Функция 16 пока не реализована")
+
+
+def func_21(arr):
+    print("Функция 21 пока не реализована")
+
+
+def func_23(arr):
+    print("Функция 23 пока не реализована")
+
+
+def func_29(arr):
+    print("Функция 29 пока не реализована")
+
+
+# -------------------------------------------------------------
+
+def main():
+    arr = None
+    rows = None
+    cols = None
+
+    while True:
+        print("\nГлавное меню:")
+        print("1. Ввод размера массива")
+        print("2. Создание массива")
+        print("3. Просмотр созданного массива")
+        print("4. Выполнение функций")
+        print("5. Выход")
+
+        choice = input("Выберите пункт: ")
+
+        if choice == "1":
+            rows = int(input("Введите количество строк: "))
+            cols = int(input("Введите количество столбцов: "))
+            arr = None  # сбрасываем старый массив при смене размера
+            print(f"Размер задан: {rows}x{cols}")
+
+        elif choice == "2":
+            if not rows or not cols:
+                print("Сначала введите размер массива (пункт 1).")
+                continue
+            print("1. Вручную\n2. Автоматически")
+            sub = input("Выберите способ: ")
+            if sub == "1":
+                arr = []
+                for i in range(rows):
+                    row = []
+                    for j in range(cols):
+                        row.append(int(input(f"[{i}][{j}]: ")))
+                    arr.append(row)
+            elif sub == "2":
+                arr = [[random.randint(0, 100) for _ in range(cols)] for _ in range(rows)]
+            print("Массив создан.")
+
+        elif choice == "3":
+            if arr is None:
+                print("Массив пуст.")
+            else:
+                print_array(arr)
+
+        elif choice == "4":
+            if arr is None:
+                print("Сначала создайте массив (пункт 2).")
+                continue
+
+            while True:
+                print("\n1. Функция 6\n2. Функция 16\n3. Функция 21\n4. Функция 23\n5. Функция 29\n6. Назад")
+                f = input("Выберите функцию: ")
+                if f == "1":
+                    func_6(arr)
+                elif f == "2":
+                    func_16(arr)
+                elif f == "3":
+                    func_21(arr)
+                elif f == "4":
+                    func_23(arr)
+                elif f == "5":
+                    func_29(arr)
+                elif f == "6":
+                    break
+
+        elif choice == "5":
+            print("Выход...")
+            break
+
+
+if __name__ == "__main__":
+    main()

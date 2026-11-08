@@ -50,7 +50,12 @@ def func_21(arr):
 
 
 def func_23(arr):
-    print("Функция 23 пока не реализована")
+    # Находим минимальный размер, если массив не квадратный
+    n = min(len(arr), len(arr[0]))
+    diagonal = [arr[i][i] for i in range(n)]
+
+    print("Элементы главной диагонали:", diagonal)
+    print("Сумма элементов главной диагонали:", sum(diagonal))
 
 
 def func_29(arr):

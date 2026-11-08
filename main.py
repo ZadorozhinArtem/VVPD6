@@ -8,7 +8,15 @@ def print_array(arr):
 
 # --- ЗАГЛУШКИ ФУНКЦИЙ (будем заполнять их в отдельных ветках) ---
 def func_6(arr):
-    print("Функция 6 пока не реализована")
+    print("Суммы строк:")
+    for i, row in enumerate(arr):
+        print(f"Строка {i + 1}: {sum(row)}")
+
+    print("Суммы столбцов:")
+    cols = len(arr[0])
+    for j in range(cols):
+        col_sum = sum(arr[i][j] for i in range(len(arr)))
+        print(f"Столбец {j + 1}: {col_sum}")
 
 
 def func_16(arr):

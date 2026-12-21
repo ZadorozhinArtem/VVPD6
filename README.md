@@ -11,6 +11,7 @@ Git
 GitHub
 
 VVPD6/
+
 ├── .gitignore      # Игнорируемые файлы Python
 
 ├── main.py         # Основной код программы
